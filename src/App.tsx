@@ -1,234 +1,184 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 type IconName =
-  | "ac"
   | "arrow-left"
-  | "back"
-  | "calendar"
   | "car"
   | "check"
-  | "chevron-left"
+  | "chevron-down"
   | "clock"
   | "close"
-  | "directions"
-  | "engine"
-  | "filter"
-  | "garage"
-  | "image"
-  | "info"
-  | "lightning"
-  | "list"
+  | "fuel"
+  | "injury"
   | "location"
-  | "map"
-  | "message"
   | "phone"
-  | "search"
+  | "route"
   | "shield"
-  | "sparkles"
   | "star"
-  | "tools";
+  | "tire"
+  | "tow"
+  | "warning";
 
 const paths: Record<IconName, ReactNode> = {
-  ac: <><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" /><path d="m9 5 3 2 3-2M9 19l3-2 3 2" /></>,
   "arrow-left": <><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></>,
-  back: <><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>,
-  calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></>,
   car: <><path d="m5 17-1 2M19 17l1 2M5 9l2-4h10l2 4" /><path d="M3 11a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" /><path d="M7 13h.01M17 13h.01" /></>,
   check: <path d="m5 12 4 4L19 6" />,
-  "chevron-left": <path d="m15 18-6-6 6-6" />,
+  "chevron-down": <path d="m6 9 6 6 6-6" />,
   clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
   close: <path d="M18 6 6 18M6 6l12 12" />,
-  directions: <><path d="m12 3 9 9-9 9-9-9z" /><path d="M8 12h7M13 9l3 3-3 3" /></>,
-  engine: <><path d="M7 8h9l3 3v6H7l-3-3V9h3z" /><path d="M10 8V5h4v3M19 12h2M4 11H2M9 12h5" /></>,
-  filter: <><path d="M4 6h16M7 12h10M10 18h4" /></>,
-  garage: <><path d="m3 10 9-7 9 7v10H3z" /><path d="M7 20v-7h10v7M7 16h10" /></>,
-  image: <><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 15-5-5L5 20" /></>,
-  info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></>,
-  lightning: <path d="m13 2-8 12h7l-1 8 8-12h-7z" />,
-  list: <><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></>,
+  fuel: <><path d="M5 20V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15M3 20h14M15 7h2l3 3v7a2 2 0 0 1-4 0v-4" /><path d="M8 7h4" /></>,
+  injury: <><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z" /><path d="M9 12h6M12 9v6" /></>,
   location: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
-  map: <><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z" /><path d="M9 3v15M15 6v15" /></>,
-  message: <><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" /><path d="M8 10h.01M12 10h.01M16 10h.01" /></>,
   phone: <path d="M8 3 5 4.5C3.5 12 12 20.5 19.5 19l1.5-3-5-2-1.5 2c-3-1.3-5.2-3.5-6.5-6.5L10 8z" />,
-  search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
+  route: <><circle cx="6" cy="19" r="2" /><circle cx="18" cy="5" r="2" /><path d="M8 19h3a4 4 0 0 0 4-4V9a4 4 0 0 1 3-4" /></>,
   shield: <><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></>,
-  sparkles: <><path d="m12 3 1.2 3.8L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2z" /><path d="m19 14 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z" /></>,
   star: <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.9-5.4 2.9 1-6-4.4-4.3 6.1-.9z" />,
-  tools: <><path d="M14.5 6.5a4 4 0 0 0-5-5L12 4l-3 3-2.5-2.5a4 4 0 0 0 5 5L20 18a2 2 0 0 1-3 3l-8.5-8.5" /><path d="m5 19 3-3" /></>,
+  tire: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="m8 4 2 4M16 4l-2 4M20 8l-4 2M20 16l-4-2M16 20l-2-4M8 20l2-4M4 16l4-2M4 8l4 2" /></>,
+  tow: <><path d="M3 15h12l3-4h3v6H3zM6 15l2-5h5l2 5" /><circle cx="7" cy="18" r="2" /><circle cx="18" cy="18" r="2" /></>,
+  warning: <><path d="M12 3 2.5 20h19z" /><path d="M12 9v4M12 17h.01" /></>,
 };
 
 function Icon({ name, size = 24 }: { name: IconName; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
 
-const problemTypes = [
-  ["ميكانيكا", "engine"],
-  ["تكييف", "ac"],
-  ["كهرباء", "lightning"],
-  ["سمكرة", "tools"],
+const problemOptions = [
+  ["مش بتدور", "car"],
+  ["كاوتش", "tire"],
+  ["حادثة", "warning"],
+  ["بنزين خلص", "fuel"],
 ] as [string, IconName][];
 
-type Workshop = {
-  name: string;
-  area: string;
-  rating: string;
-  reviews: string;
-  distance: string;
-  updated: string;
-  color: string;
-};
-
-const workshops: Workshop[] = [
-  { name: "مركز أوتو كير", area: "مدينة نصر", rating: "٤٫٨", reviews: "١٢٤", distance: "١٫٢ كم", updated: "منذ ١٠ دقائق", color: "lime" },
-  { name: "ورشة المتحدة", area: "مصر الجديدة", rating: "٤٫٦", reviews: "٨٧", distance: "٢٫٨ كم", updated: "منذ ساعة", color: "ink" },
-  { name: "مركز الماهر", area: "العباسية", rating: "٤٫٥", reviews: "٦٢", distance: "٣٫٤ كم", updated: "منذ ٣ ساعات", color: "sand" },
-];
-
-function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void }) {
-  return <button className={`switch ${checked ? "on" : ""}`} onClick={onChange} role="switch" aria-checked={checked}><span /></button>;
-}
-
-function MapVisual({ expanded = false }: { expanded?: boolean }) {
+function Map({ tracking = false }: { tracking?: boolean }) {
   return (
-    <div className={`map-visual ${expanded ? "expanded" : ""}`}>
+    <div className={`map ${tracking ? "tracking-map" : ""}`}>
+      <span className="map-block b1" /><span className="map-block b2" /><span className="map-block b3" /><span className="map-block b4" /><span className="map-block b5" />
       <span className="road r1" /><span className="road r2" /><span className="road r3" /><span className="road r4" />
-      <span className="block b1" /><span className="block b2" /><span className="block b3" /><span className="block b4" />
-      <i className="pin p1"><Icon name="garage" size={17} /></i>
-      <i className="pin p2"><Icon name="garage" size={17} /></i>
-      <i className="pin p3"><Icon name="garage" size={17} /></i>
-      <i className="user-pin"><span /></i>
-      <button className="locate" aria-label="حدد موقعي"><Icon name="location" size={21} /></button>
-      {expanded && <div className="map-workshop-pill"><strong>مركز أوتو كير</strong><span>١٫٢ كم · مفتوح</span></div>}
+      {tracking && <svg className="route-line" viewBox="0 0 390 500" preserveAspectRatio="none"><path d="M80 70 C 170 85, 135 205, 235 235 S 280 370, 195 420" /></svg>}
+      <div className="place-label l1">شارع الطيران</div><div className="place-label l2">طريق النصر</div>
+      {tracking && <div className="tow-marker"><Icon name="tow" size={22} /></div>}
+      <div className={`user-marker ${tracking ? "at-bottom" : ""}`}><span><Icon name="car" size={21} /></span><i /></div>
+      {!tracking && <button className="locate-button" aria-label="حدد موقعي"><Icon name="location" size={22} /></button>}
     </div>
   );
 }
 
-function WorkshopCard({ workshop, onOpen }: { workshop: Workshop; onOpen: () => void }) {
+function Request({ onRequest }: { onRequest: () => void }) {
+  const [problem, setProblem] = useState("مش بتدور");
   return (
-    <article className="workshop-card">
-      <button className="card-main" onClick={onOpen}>
-        <span className={`workshop-logo ${workshop.color}`}><Icon name="garage" size={29} /></span>
-        <span className="workshop-copy">
-          <span className="name-row"><strong>{workshop.name}</strong><i className="verified"><Icon name="shield" size={13} /> موثّق</i></span>
-          <span className="rating-row"><Icon name="star" size={14} /><b>{workshop.rating}</b><small>({workshop.reviews})</small><i>مفتوح</i></span>
-          <span className="meta-row"><Icon name="location" size={14} /> {workshop.area} · {workshop.distance}</span>
-        </span>
-        <Icon name="chevron-left" size={20} />
-      </button>
-      <div className="updated"><Icon name="clock" size={13} /> آخر تحديث {workshop.updated}</div>
-      <div className="card-actions">
-        <button className="call"><Icon name="phone" size={18} /> اتصل</button>
-        <button aria-label="واتساب"><Icon name="message" size={19} /></button>
-        <button aria-label="الاتجاهات"><Icon name="directions" size={19} /></button>
-      </div>
-    </article>
-  );
-}
-
-function FilterSheet({ onClose }: { onClose: () => void }) {
-  const [distance, setDistance] = useState(10);
-  const [rating, setRating] = useState("٤+");
-  const [open, setOpen] = useState(true);
-  const [verified, setVerified] = useState(true);
-  const [brand, setBrand] = useState("كل الماركات");
-  return (
-    <div className="sheet-overlay" onClick={onClose}>
-      <div className="filter-sheet" onClick={(event) => event.stopPropagation()}>
-        <span className="sheet-handle" />
-        <div className="sheet-title"><div><span>فلترة النتائج</span><h2>تدوّر على إيه بالظبط؟</h2></div><button onClick={onClose}><Icon name="close" size={21} /></button></div>
-        <div className="filter-group"><label>ماركة العربية</label><div className="brand-pills">{["كل الماركات", "نيسان", "كيا", "هيونداي"].map((item) => <button className={brand === item ? "active" : ""} onClick={() => setBrand(item)} key={item}>{item}</button>)}</div></div>
-        <div className="filter-group">
-          <div className="filter-label"><label>المسافة</label><span>لحد {distance} كم</span></div>
-          <input className="range" type="range" min="1" max="25" value={distance} onChange={(event) => setDistance(Number(event.target.value))} style={{ "--range": `${((distance - 1) / 24) * 100}%` } as React.CSSProperties} />
-          <div className="range-labels"><span>١ كم</span><span>٢٥ كم</span></div>
-        </div>
-        <div className="filter-group"><label>أقل تقييم</label><div className="rating-pills">{["أي تقييم", "٣+", "٤+", "٤٫٥+"].map((item) => <button className={rating === item ? "active" : ""} onClick={() => setRating(item)} key={item}><Icon name="star" size={14} /> {item}</button>)}</div></div>
-        <div className="toggle-row"><div><strong>مفتوح دلوقتي</strong><span>اعرض الورش المتاحة حالياً بس</span></div><Toggle checked={open} onChange={() => setOpen(!open)} /></div>
-        <div className="toggle-row"><div><strong>ورش موثّقة بس</strong><span>تم مراجعتها بواسطة صلحهالي</span></div><Toggle checked={verified} onChange={() => setVerified(!verified)} /></div>
-        <button className="sheet-cta" onClick={onClose}>دوّر على ٢٠ ورشة <Icon name="arrow-left" size={20} /></button>
-      </div>
-    </div>
-  );
-}
-
-function Workshops({ onProfile }: { onProfile: () => void }) {
-  const [problem, setProblem] = useState("ميكانيكا");
-  const [view, setView] = useState<"list" | "map">("list");
-  const [filter, setFilter] = useState(false);
-  return (
-    <section className="screen workshops-screen">
-      <header className="workshops-header">
-        <div className="title-row"><div><span>حواليك دلوقتي</span><h1>ورش قريبة</h1></div><button className="filter-button" onClick={() => setFilter(true)}><Icon name="filter" size={20} /><i>٢</i></button></div>
-        <div className="problem-scroll">{problemTypes.map(([label, icon]) => <button className={problem === label ? "active" : ""} onClick={() => setProblem(label)} key={label}><Icon name={icon} size={18} />{label}</button>)}</div>
-        <div className="quick-filters"><button className="active"><span /> مفتوح دلوقتي</button><button className="active"><Icon name="shield" size={14} /> موثّق</button></div>
+    <section className="screen request-screen">
+      <Map />
+      <header className="map-header">
+        <button className="close-button" aria-label="إغلاق"><Icon name="close" size={21} /></button>
+        <span className="sos-chip"><Icon name="tow" size={18} /> ونش إنقاذ</span>
       </header>
-      <div className="finder-content">
-        {view === "map" ? <MapVisual expanded /> : <MapVisual />}
-        <div className="results-head"><div><h2>{view === "list" ? "أقرب الورش ليك" : "الورش على الخريطة"}</h2><span>٢٠ ورشة متاحة</span></div><div className="view-toggle"><button className={view === "list" ? "active" : ""} onClick={() => setView("list")}><Icon name="list" size={18} /></button><button className={view === "map" ? "active" : ""} onClick={() => setView("map")}><Icon name="map" size={18} /></button></div></div>
-        <div className="workshop-list">{workshops.slice(0, view === "map" ? 1 : 3).map((workshop) => <WorkshopCard workshop={workshop} onOpen={onProfile} key={workshop.name} />)}</div>
+      <div className="request-sheet">
+        <span className="sheet-handle" />
+        <div className="sheet-heading"><span>موقعك الحالي</span><h1>عربيتك فين؟</h1><p>اتأكد من مكانك عشان الونش يوصلك بسرعة.</p></div>
+        <button className="location-row">
+          <span><Icon name="location" size={22} /></span>
+          <div><small>الموقع الحالي</small><strong>شارع الطيران، مدينة نصر</strong><i>القاهرة</i></div>
+          <Icon name="chevron-down" size={19} />
+        </button>
+        <div className="problem-block"><h2>إيه المشكلة؟</h2><div className="problem-pills">{problemOptions.map(([label, icon]) => <button className={problem === label ? "active" : ""} onClick={() => setProblem(label)} key={label}><Icon name={icon} size={18} />{label}</button>)}</div></div>
+        <div className="injury-hint"><Icon name="injury" size={21} /><div><strong>في إصابات؟</strong><span>اتصل ١٢٣ الأول قبل ما تطلب ونش</span></div><a href="tel:123">اتصل</a></div>
+        <button className="emergency-cta" onClick={onRequest}>اطلب ونش دلوقتي <Icon name="arrow-left" size={21} /></button>
+        <div className="safety-note"><Icon name="shield" size={14} /> كل السائقين موثّقين وبيانات رحلتك محفوظة</div>
       </div>
-      {filter && <FilterSheet onClose={() => setFilter(false)} />}
     </section>
   );
 }
 
-function Profile({ onBack, onBook }: { onBack: () => void; onBook: () => void }) {
+function Searching({ onFound }: { onFound: () => void }) {
+  useEffect(() => {
+    const timer = window.setTimeout(onFound, 3200);
+    return () => window.clearTimeout(timer);
+  }, [onFound]);
+
   return (
-    <section className="screen profile-screen">
-      <div className="profile-scroll">
-        <header className="profile-hero">
-          <div className="profile-nav"><button onClick={onBack}><Icon name="back" size={21} /></button><span>تفاصيل الورشة</span><button><Icon name="message" size={20} /></button></div>
-          <div className="hero-pattern" />
-          <div className="profile-logo"><Icon name="garage" size={38} /></div>
-          <span className="open-badge"><i /> مفتوح دلوقتي</span>
-          <h1>مركز أوتو كير</h1>
-          <p><Icon name="location" size={15} /> مدينة نصر، شارع الطيران · ١٫٢ كم</p>
-          <div className="hero-badges"><span><Icon name="shield" size={14} /> موثّق</span><span><Icon name="image" size={14} /> صور شغل</span></div>
-        </header>
-        <div className="profile-content">
-          <div className="stats">
-            <div><Icon name="star" size={19} /><strong>٤٫٨</strong><span>تقييم</span></div>
-            <div><Icon name="tools" size={19} /><strong>١٢</strong><span>سنة خبرة</span></div>
-            <div><Icon name="clock" size={19} /><strong>٥ د</strong><span>متوسط الرد</span></div>
-          </div>
-          <section className="profile-section"><div className="profile-section-title"><h2>عن الورشة</h2></div><p className="about">مركز متخصص في صيانة وإصلاح السيارات الياباني والكوري، بفنيين معتمدين وقطع غيار مضمونة.</p></section>
-          <section className="profile-section"><div className="profile-section-title"><h2>الخدمات</h2><span>٨ خدمات</span></div><div className="service-pills">{["ميكانيكا", "كهرباء", "تكييف", "فرامل", "كشف كمبيوتر", "تغيير زيوت"].map((item) => <span key={item}>{item}</span>)}</div></section>
-          <section className="profile-section">
-            <div className="profile-section-title"><h2>آراء العملاء</h2><button>كل التقييمات <Icon name="chevron-left" size={15} /></button></div>
-            <article className="review"><div className="review-head"><span className="review-avatar">م</span><div><strong>محمد أحمد</strong><span>من أسبوع</span></div><b><Icon name="star" size={13} /> ٥٫٠</b></div><p>ناس محترمة وشغل نضيف جداً، خلصوا العربية في نفس اليوم والسعر كان واضح من الأول.</p></article>
-            <article className="review"><div className="review-head"><span className="review-avatar">ع</span><div><strong>عمر خالد</strong><span>من ٣ أسابيع</span></div><b><Icon name="star" size={13} /> ٤٫٥</b></div><p>خدمة كويسة والمهندس شرحلي المشكلة بالتفصيل.</p></article>
-          </section>
-          <div className="data-update"><div><Icon name="info" size={18} /><span>آخر تحديث للبيانات: من ١٠ دقائق</span></div><button>بلّغ عن بيانات غلط</button></div>
+    <section className="screen searching-screen">
+      <div className="searching-map"><Map /></div>
+      <div className="search-overlay" />
+      <div className="radar">
+        <span className="radar-ring ring-one" /><span className="radar-ring ring-two" /><span className="radar-ring ring-three" />
+        <div className="radar-center"><Icon name="tow" size={38} /></div>
+        <i className="radar-dot d1" /><i className="radar-dot d2" /><i className="radar-dot d3" />
+      </div>
+      <div className="searching-copy">
+        <span className="live-label"><i /> طلبك شغال</span>
+        <h1>بندوّرلك على<br />أقرب ونش</h1>
+        <p>بنبعت طلبك للسائقين الموثّقين حواليك، مش هنتأخر.</p>
+        <div className="search-steps"><span className="done"><Icon name="check" size={14} /> تم تحديد موقعك</span><i /><span><b /> جاري التواصل مع السائقين</span></div>
+      </div>
+      <button className="cancel-search">إلغاء الطلب</button>
+    </section>
+  );
+}
+
+function Tracking({ onComplete, onCancel }: { onComplete: () => void; onCancel: () => void }) {
+  return (
+    <section className="screen tracking-screen">
+      <Map tracking />
+      <header className="tracking-header">
+        <div><span>الونش في الطريق</span><strong>متابعة الرحلة</strong></div>
+        <button onClick={onCancel} aria-label="إغلاق"><Icon name="close" size={21} /></button>
+      </header>
+      <div className="eta-card"><span><Icon name="clock" size={20} /></span><div><small>الوصول المتوقع</small><strong>٨ دقايق</strong></div><i>١٫٨ كم</i></div>
+      <div className="tracking-sheet">
+        <span className="sheet-handle" />
+        <div className="driver-card">
+          <div className="driver-avatar"><span>م</span><i><Icon name="check" size={11} /></i></div>
+          <div className="driver-copy"><div><h2>محمد السيد</h2><span><Icon name="shield" size={13} /> موثّق</span></div><p><Icon name="star" size={13} /> <b>٤٫٩</b> (٢١٨ رحلة)</p></div>
+          <button className="call-driver" aria-label="اتصل بالسائق"><Icon name="phone" size={21} /></button>
         </div>
+        <div className="truck-row"><span><Icon name="tow" size={25} /></span><div><small>شيفروليه أبيض</small><strong>ط ن ر · ٤٥٨٢</strong></div><i>ونش مسطّح</i></div>
+        <div className="tracking-status"><span className="status-icon"><Icon name="route" size={21} /></span><div><strong>محمد اتحرك ناحيتك</strong><p>خليك جنب العربية وفي مكان آمن</p></div><span className="status-pulse" /></div>
+        <button className="arrived-button" onClick={onComplete}>وصلت بالسلامة <Icon name="check" size={19} /></button>
+        <button className="cancel-trip" onClick={onCancel}>إلغاء الطلب</button>
       </div>
-      <footer className="profile-actions"><button className="book" onClick={onBook}>احجز <Icon name="calendar" size={19} /></button><button className="profile-call"><Icon name="phone" size={19} /> اتصل</button></footer>
     </section>
   );
 }
 
-function Booking({ onBack }: { onBack: () => void }) {
-  const [service, setService] = useState("كشف وصيانة");
-  const [date, setDate] = useState("السبت ١٨");
-  const [time, setTime] = useState("١:٠٠ م");
-  const [confirmed, setConfirmed] = useState(false);
-  if (confirmed) {
-    return <section className="screen booking-success"><span><Icon name="check" size={44} /></span><small>تم الحجز بنجاح</small><h1>ميعادك اتأكد</h1><p>مركز أوتو كير مستنيك السبت ١٨ مايو الساعة ١:٠٠ م.</p><div className="booking-ticket"><Icon name="calendar" size={25} /><div><strong>السبت، ١٨ مايو</strong><span>١:٠٠ م · كشف وصيانة</span></div></div><button onClick={onBack}>ارجع للورشة</button></section>;
-  }
+function Completed({ onRestart }: { onRestart: () => void }) {
+  const [rating, setRating] = useState(0);
+  const [submitted, setSubmitted] = useState(false);
   return (
-    <section className="screen booking-screen">
-      <header className="booking-header"><button onClick={onBack}><Icon name="back" size={21} /></button><div><span>مركز أوتو كير</span><h1>احجز ميعاد</h1></div></header>
-      <div className="booking-content">
-        <div className="booking-step"><div className="step-title"><span>١</span><div><h2>اختار الخدمة</h2><p>إيه اللي محتاج تعمله؟</p></div></div><div className="booking-options">{["كشف وصيانة", "تغيير زيت", "فرامل", "تكييف"].map((item) => <button className={service === item ? "active" : ""} onClick={() => setService(item)} key={item}>{item}{service === item && <Icon name="check" size={14} />}</button>)}</div></div>
-        <div className="booking-step"><div className="step-title"><span>٢</span><div><h2>اختار اليوم</h2><p>المواعيد المتاحة</p></div></div><div className="date-options">{[["الخميس", "١٦"], ["السبت", "١٨"], ["الأحد", "١٩"], ["الإثنين", "٢٠"]].map(([day, number]) => { const value = `${day} ${number}`; return <button className={date === value ? "active" : ""} onClick={() => setDate(value)} key={value}><span>{day}</span><strong>{number}</strong><small>مايو</small></button>; })}</div></div>
-        <div className="booking-step"><div className="step-title"><span>٣</span><div><h2>اختار الوقت</h2></div></div><div className="time-options">{["١٠:٠٠ ص", "١١:٣٠ ص", "١:٠٠ م", "٣:٣٠ م"].map((item) => <button className={time === item ? "active" : ""} onClick={() => setTime(item)} key={item}>{item}</button>)}</div></div>
-        <label className="notes"><span>ملاحظات <small>اختياري</small></span><textarea placeholder="احكيلنا المشكلة باختصار..." /></label>
+    <section className="screen completed-screen">
+      <div className="complete-pattern" />
+      <div className="complete-top">
+        <div className="complete-icon"><Icon name="check" size={47} /></div>
+        <span>وصلت بالسلامة</span>
+        <h1>الرحلة خلصت</h1>
+        <p>نتمنى تكون التجربة سهلة وآمنة.</p>
       </div>
-      <footer className="booking-footer"><div><span>ميعادك</span><strong>{date} · {time}</strong></div><button onClick={() => setConfirmed(true)}>تأكيد الحجز <Icon name="arrow-left" size={19} /></button></footer>
+      <div className="receipt-card">
+        <div className="receipt-head"><span><Icon name="tow" size={26} /></span><div><small>رحلة ونش إنقاذ</small><strong>شارع الطيران ← مركز الصيانة</strong></div></div>
+        <div className="receipt-row"><span>المسافة</span><strong>٦٫٤ كم</strong></div>
+        <div className="receipt-row"><span>مدة الرحلة</span><strong>٣٢ دقيقة</strong></div>
+        <div className="receipt-total"><span>إجمالي الرحلة</span><strong>٤٥٠ <small>ج.م</small></strong></div>
+      </div>
+      <div className="rating-block">
+        {submitted ? <div className="thanks"><Icon name="check" size={20} /><div><strong>شكراً لتقييمك</strong><span>رأيك بيساعدنا نحسّن الخدمة</span></div></div> : <>
+          <h2>قيّم الكابتن محمد</h2><p>تجربتك كانت عاملة إيه؟</p>
+          <div className="stars" dir="ltr">{[1, 2, 3, 4, 5].map((star) => <button className={star <= rating ? "active" : ""} onClick={() => setRating(star)} key={star} aria-label={`${star} نجوم`}><Icon name="star" size={31} /></button>)}</div>
+          <button className="submit-rating" disabled={!rating} onClick={() => setSubmitted(true)}>إرسال التقييم</button>
+        </>}
+      </div>
+      <button className="back-home" onClick={onRestart}>ارجع للرئيسية</button>
     </section>
   );
 }
 
 export default function App() {
-  const [screen, setScreen] = useState<"workshops" | "profile" | "booking">("workshops");
-  return <main className="canvas" dir="rtl"><div className="phone">{screen === "workshops" && <Workshops onProfile={() => setScreen("profile")} />}{screen === "profile" && <Profile onBack={() => setScreen("workshops")} onBook={() => setScreen("booking")} />}{screen === "booking" && <Booking onBack={() => setScreen("profile")} />}</div></main>;
+  const [screen, setScreen] = useState<"request" | "searching" | "tracking" | "completed">("request");
+  return (
+    <main className="canvas" dir="rtl">
+      <div className="phone">
+        {screen === "request" && <Request onRequest={() => setScreen("searching")} />}
+        {screen === "searching" && <Searching onFound={() => setScreen("tracking")} />}
+        {screen === "tracking" && <Tracking onComplete={() => setScreen("completed")} onCancel={() => setScreen("request")} />}
+        {screen === "completed" && <Completed onRestart={() => setScreen("request")} />}
+      </div>
+    </main>
+  );
 }
