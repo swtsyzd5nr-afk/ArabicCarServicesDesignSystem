@@ -3,264 +3,232 @@ import { useState, type ReactNode } from "react";
 type IconName =
   | "ac"
   | "arrow-left"
-  | "battery"
-  | "brake"
-  | "camera"
+  | "back"
+  | "calendar"
   | "car"
-  | "chat"
   | "check"
   | "chevron-left"
   | "clock"
   | "close"
+  | "directions"
   | "engine"
+  | "filter"
+  | "garage"
+  | "image"
+  | "info"
+  | "lightning"
+  | "list"
   | "location"
-  | "mic"
-  | "oil"
-  | "package"
+  | "map"
+  | "message"
+  | "phone"
+  | "search"
   | "shield"
-  | "sort"
   | "sparkles"
-  | "tire";
+  | "star"
+  | "tools";
 
 const paths: Record<IconName, ReactNode> = {
-  ac: <><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" /><path d="m9 5 3 2 3-2M9 19l3-2 3 2M4 11l3-1v-3M20 13l-3 1v3M4 13l3 1v3M20 11l-3-1V7" /></>,
+  ac: <><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" /><path d="m9 5 3 2 3-2M9 19l3-2 3 2" /></>,
   "arrow-left": <><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></>,
-  battery: <><rect x="3" y="6" width="16" height="12" rx="2" /><path d="M21 10v4M8 12h6M11 9v6" /></>,
-  brake: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 4v5M20 12h-5M12 20v-5M4 12h5" /></>,
-  camera: <><path d="M14.5 4 16 7h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3l1.5-3z" /><circle cx="12" cy="13" r="3" /></>,
+  back: <><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>,
+  calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></>,
   car: <><path d="m5 17-1 2M19 17l1 2M5 9l2-4h10l2 4" /><path d="M3 11a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" /><path d="M7 13h.01M17 13h.01" /></>,
-  chat: <><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" /><path d="M8 10h.01M12 10h.01M16 10h.01" /></>,
   check: <path d="m5 12 4 4L19 6" />,
   "chevron-left": <path d="m15 18-6-6 6-6" />,
   clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
   close: <path d="M18 6 6 18M6 6l12 12" />,
+  directions: <><path d="m12 3 9 9-9 9-9-9z" /><path d="M8 12h7M13 9l3 3-3 3" /></>,
   engine: <><path d="M7 8h9l3 3v6H7l-3-3V9h3z" /><path d="M10 8V5h4v3M19 12h2M4 11H2M9 12h5" /></>,
+  filter: <><path d="M4 6h16M7 12h10M10 18h4" /></>,
+  garage: <><path d="m3 10 9-7 9 7v10H3z" /><path d="M7 20v-7h10v7M7 16h10" /></>,
+  image: <><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 15-5-5L5 20" /></>,
+  info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></>,
+  lightning: <path d="m13 2-8 12h7l-1 8 8-12h-7z" />,
+  list: <><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></>,
   location: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
-  mic: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6" /></>,
-  oil: <><path d="m5 8 9 1 4 4-3 4H6a3 3 0 0 1-3-3v-3z" /><path d="m8 8 2-3h4M19 7v.01" /></>,
-  package: <><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z" /><path d="m4 7.5 8 4.5 8-4.5M12 12v9" /></>,
+  map: <><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z" /><path d="M9 3v15M15 6v15" /></>,
+  message: <><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" /><path d="M8 10h.01M12 10h.01M16 10h.01" /></>,
+  phone: <path d="M8 3 5 4.5C3.5 12 12 20.5 19.5 19l1.5-3-5-2-1.5 2c-3-1.3-5.2-3.5-6.5-6.5L10 8z" />,
+  search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
   shield: <><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></>,
-  sort: <><path d="M3 6h18M6 12h12M10 18h4" /></>,
   sparkles: <><path d="m12 3 1.2 3.8L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2z" /><path d="m19 14 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z" /></>,
-  tire: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="m8 4 2 4M16 4l-2 4M20 8l-4 2M20 16l-4-2M16 20l-2-4M8 20l2-4M4 16l4-2M4 8l4 2" /></>,
+  star: <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.9-5.4 2.9 1-6-4.4-4.3 6.1-.9z" />,
+  tools: <><path d="M14.5 6.5a4 4 0 0 0-5-5L12 4l-3 3-2.5-2.5a4 4 0 0 0 5 5L20 18a2 2 0 0 1-3 3l-8.5-8.5" /><path d="m5 19 3-3" /></>,
 };
 
 function Icon({ name, size = 24 }: { name: IconName; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
 
-function Progress({ step }: { step: number }) {
-  return (
-    <div className="step-progress" aria-label={`الخطوة ${step} من 3`}>
-      {[1, 2, 3].map((item) => <span className={item <= step ? "active" : ""} key={item} />)}
-    </div>
-  );
-}
-
-function FlowHeader({ step, onClose }: { step: number; onClose: () => void }) {
-  return (
-    <header className="flow-header">
-      <div className="header-row">
-        <div><span>طلب جديد</span><h1>اطلب قطعة</h1></div>
-        <button className="icon-button" onClick={onClose} aria-label="إغلاق"><Icon name="close" size={22} /></button>
-      </div>
-      <div className="progress-row"><Progress step={step} /><span>{step} من ٣</span></div>
-    </header>
-  );
-}
-
-function CarCard() {
-  return (
-    <div className="car-card">
-      <span className="car-icon"><Icon name="car" size={26} /></span>
-      <div><small>العربية المختارة</small><strong>نيسان صني ٢٠٢٠</strong><span>١٥٠٠ سي سي · أوتوماتيك</span></div>
-      <i><Icon name="check" size={14} /></i>
-    </div>
-  );
-}
-
-const categories = [
-  ["محرك", "engine"],
-  ["كهرباء", "battery"],
+const problemTypes = [
+  ["ميكانيكا", "engine"],
   ["تكييف", "ac"],
-  ["فرامل", "brake"],
-  ["كاوتش", "tire"],
-  ["زيوت", "oil"],
+  ["كهرباء", "lightning"],
+  ["سمكرة", "tools"],
 ] as [string, IconName][];
 
-function StickyAction({ children, onClick }: { children: ReactNode; onClick: () => void }) {
-  return <footer className="sticky-action"><button onClick={onClick}>{children}<Icon name="arrow-left" size={21} /></button></footer>;
+type Workshop = {
+  name: string;
+  area: string;
+  rating: string;
+  reviews: string;
+  distance: string;
+  updated: string;
+  color: string;
+};
+
+const workshops: Workshop[] = [
+  { name: "مركز أوتو كير", area: "مدينة نصر", rating: "٤٫٨", reviews: "١٢٤", distance: "١٫٢ كم", updated: "منذ ١٠ دقائق", color: "lime" },
+  { name: "ورشة المتحدة", area: "مصر الجديدة", rating: "٤٫٦", reviews: "٨٧", distance: "٢٫٨ كم", updated: "منذ ساعة", color: "ink" },
+  { name: "مركز الماهر", area: "العباسية", rating: "٤٫٥", reviews: "٦٢", distance: "٣٫٤ كم", updated: "منذ ٣ ساعات", color: "sand" },
+];
+
+function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void }) {
+  return <button className={`switch ${checked ? "on" : ""}`} onClick={onChange} role="switch" aria-checked={checked}><span /></button>;
 }
 
-function StepOne({ onNext, onClose }: { onNext: () => void; onClose: () => void }) {
-  const [category, setCategory] = useState("محرك");
-  const [condition, setCondition] = useState("جديد");
-
+function MapVisual({ expanded = false }: { expanded?: boolean }) {
   return (
-    <section className="screen">
-      <FlowHeader step={1} onClose={onClose} />
-      <div className="scroll-content">
-        <CarCard />
-        <div className="section-heading"><span>اختيار القسم</span><h2>القطعة من أي قسم؟</h2><p>اختار أقرب قسم للقطعة اللي محتاجها.</p></div>
-        <div className="category-grid">
-          {categories.map(([label, icon]) => (
-            <button className={category === label ? "selected" : ""} onClick={() => setCategory(label)} key={label}>
-              <span><Icon name={icon} size={31} /></span><strong>{label}</strong>{category === label && <i><Icon name="check" size={11} /></i>}
-            </button>
-          ))}
-        </div>
-        <div className="section-heading compact"><span>طريقة أسرع</span><h2>أو من غير ما تكتب</h2></div>
-        <div className="capture-actions">
-          <button><span className="lime"><Icon name="camera" size={25} /></span><div><strong>صوّرها</strong><small>صورة واضحة للقطعة</small></div><Icon name="chevron-left" size={18} /></button>
-          <button><span className="ink"><Icon name="mic" size={25} /></span><div><strong>سجّل صوتك</strong><small>قول اسمها أو وصفها</small></div><Icon name="chevron-left" size={18} /></button>
-        </div>
-        <div className="condition-block"><h3>حالة القطعة</h3><div className="pills">{["جديد", "مستعمل", "مش فارقة"].map((item) => <button className={condition === item ? "active" : ""} onClick={() => setCondition(item)} key={item}>{item}</button>)}</div></div>
-      </div>
-      <StickyAction onClick={onNext}>كمّل</StickyAction>
-    </section>
+    <div className={`map-visual ${expanded ? "expanded" : ""}`}>
+      <span className="road r1" /><span className="road r2" /><span className="road r3" /><span className="road r4" />
+      <span className="block b1" /><span className="block b2" /><span className="block b3" /><span className="block b4" />
+      <i className="pin p1"><Icon name="garage" size={17} /></i>
+      <i className="pin p2"><Icon name="garage" size={17} /></i>
+      <i className="pin p3"><Icon name="garage" size={17} /></i>
+      <i className="user-pin"><span /></i>
+      <button className="locate" aria-label="حدد موقعي"><Icon name="location" size={21} /></button>
+      {expanded && <div className="map-workshop-pill"><strong>مركز أوتو كير</strong><span>١٫٢ كم · مفتوح</span></div>}
+    </div>
   );
 }
 
-function Field({ label, optional, children }: { label: string; optional?: boolean; children: ReactNode }) {
-  return <label className="field"><span>{label}{optional && <small>اختياري</small>}</span>{children}</label>;
-}
-
-function StepTwo({ onNext, onClose }: { onNext: () => void; onClose: () => void }) {
-  const [governorate, setGovernorate] = useState("القاهرة");
-  const [photo, setPhoto] = useState(true);
-
+function WorkshopCard({ workshop, onOpen }: { workshop: Workshop; onOpen: () => void }) {
   return (
-    <section className="screen">
-      <FlowHeader step={2} onClose={onClose} />
-      <div className="scroll-content details-content">
-        <div className="section-heading"><span>تفاصيل أكتر</span><h2>ساعدنا نجيبها صح</h2><p>كل التفاصيل دي اختيارية، بس بتساعد التجار يردوا بدقة.</p></div>
-        <div className="form-stack">
-          <Field label="اسم القطعة"><input defaultValue="فلتر هواء" placeholder="مثال: فلتر هواء" /></Field>
-          <Field label="ملاحظات" optional><textarea defaultValue="يفضل الأصلي أو بديل بجودة كويسة" placeholder="اكتب أي تفاصيل مهمة..." /></Field>
-          <Field label="رقم الشاسيه (VIN)" optional><div className="vin-input"><input placeholder="17 رقم أو حرف" /><span>VIN</span></div></Field>
-        </div>
-        <div className="photo-section">
-          <div className="field-title"><span>صورة القطعة</span><small>اختياري</small></div>
-          {photo ? (
-            <div className="photo-preview">
-              <div className="photo-visual"><span /><Icon name="engine" size={54} /></div>
-              <div><strong>صورة القطعة.jpg</strong><small>١٫٢ ميجابايت</small></div>
-              <button onClick={() => setPhoto(false)} aria-label="حذف الصورة"><Icon name="close" size={18} /></button>
-            </div>
-          ) : <button className="add-photo" onClick={() => setPhoto(true)}><Icon name="camera" /><span>ضيف صورة</span></button>}
-        </div>
-        <div className="governorate-section">
-          <div className="field-title"><span>المحافظة</span></div>
-          <div className="governorate-pills">{["القاهرة", "الجيزة", "القليوبية", "الإسكندرية"].map((item) => <button className={governorate === item ? "active" : ""} onClick={() => setGovernorate(item)} key={item}>{item}</button>)}</div>
-        </div>
+    <article className="workshop-card">
+      <button className="card-main" onClick={onOpen}>
+        <span className={`workshop-logo ${workshop.color}`}><Icon name="garage" size={29} /></span>
+        <span className="workshop-copy">
+          <span className="name-row"><strong>{workshop.name}</strong><i className="verified"><Icon name="shield" size={13} /> موثّق</i></span>
+          <span className="rating-row"><Icon name="star" size={14} /><b>{workshop.rating}</b><small>({workshop.reviews})</small><i>مفتوح</i></span>
+          <span className="meta-row"><Icon name="location" size={14} /> {workshop.area} · {workshop.distance}</span>
+        </span>
+        <Icon name="chevron-left" size={20} />
+      </button>
+      <div className="updated"><Icon name="clock" size={13} /> آخر تحديث {workshop.updated}</div>
+      <div className="card-actions">
+        <button className="call"><Icon name="phone" size={18} /> اتصل</button>
+        <button aria-label="واتساب"><Icon name="message" size={19} /></button>
+        <button aria-label="الاتجاهات"><Icon name="directions" size={19} /></button>
       </div>
-      <StickyAction onClick={onNext}>كمّل</StickyAction>
-    </section>
-  );
-}
-
-function SummaryRow({ icon, label, value }: { icon: IconName; label: string; value: string }) {
-  return <div className="summary-row"><span><Icon name={icon} size={20} /></span><div><small>{label}</small><strong>{value}</strong></div></div>;
-}
-
-function StepThree({ onNext, onClose }: { onNext: () => void; onClose: () => void }) {
-  return (
-    <section className="screen">
-      <FlowHeader step={3} onClose={onClose} />
-      <div className="scroll-content review-content">
-        <div className="section-heading"><span>آخر خطوة</span><h2>راجع طلبك</h2><p>اتأكد إن كل حاجة مظبوطة قبل ما نبعت للتجار.</p></div>
-        <article className="summary-card">
-          <div className="summary-top"><div className="summary-part-icon"><Icon name="engine" size={34} /></div><div><small>قطعة غيار · محرك</small><h3>فلتر هواء</h3><span>جديد</span></div><button>تعديل</button></div>
-          <div className="summary-divider" />
-          <SummaryRow icon="car" label="العربية" value="نيسان صني ٢٠٢٠ · ١٥٠٠ سي سي" />
-          <SummaryRow icon="location" label="مكان الاستلام" value="القاهرة" />
-          <SummaryRow icon="chat" label="ملاحظات" value="الأصلي أو بديل بجودة كويسة" />
-          <div className="summary-photo"><div><Icon name="engine" size={28} /></div><span>صورة مرفقة بالطلب</span><Icon name="check" size={18} /></div>
-        </article>
-        <div className="privacy-note"><Icon name="shield" size={19} /><div><strong>بياناتك في أمان</strong><span>هنشارك تفاصيل الطلب بس مع التجار الموثوقين.</span></div></div>
-      </div>
-      <StickyAction onClick={onNext}>ابعت الطلب</StickyAction>
-    </section>
-  );
-}
-
-function Success({ onOffers }: { onOffers: () => void }) {
-  return (
-    <section className="screen success-screen">
-      <div className="success-pattern" />
-      <div className="success-icon"><span><Icon name="check" size={48} /></span><i><Icon name="sparkles" size={22} /></i></div>
-      <span className="success-kicker">تم إرسال طلبك</span>
-      <h1>هنوصلك عروض<br /><em>التجار</em></h1>
-      <p>بعتنا طلبك لتجار موثوقين قريبين منك. أول ما العروض توصل هنبلغك.</p>
-      <div className="success-status">
-        <div className="pulse"><i /></div>
-        <div><strong>جاري استقبال العروض</strong><span>عادةً بتوصل خلال ٥–١٥ دقيقة</span></div>
-      </div>
-      <button className="success-button" onClick={onOffers}>شوف طلباتي <Icon name="arrow-left" /></button>
-      <button className="home-link">ارجع للرئيسية</button>
-    </section>
-  );
-}
-
-type Offer = { seller: string; area: string; distance: string; price: string; time: string; best?: boolean };
-
-function OfferCard({ offer, compact = false }: { offer: Offer; compact?: boolean }) {
-  return (
-    <article className={`offer-card ${offer.best ? "best" : ""} ${compact ? "compact" : ""}`}>
-      {offer.best && <span className="best-badge"><Icon name="sparkles" size={14} /> الأنسب ليك</span>}
-      <div className="seller-row">
-        <div className="seller-avatar">{offer.seller[0]}</div>
-        <div className="seller-copy"><div><h3>{offer.seller}</h3><span className="verified"><Icon name="shield" size={13} /> موثّق</span></div><p><Icon name="location" size={14} /> {offer.area} · {offer.distance}</p></div>
-        {!compact && <span className="rating">٤٫٩</span>}
-      </div>
-      {compact ? (
-        <div className="compact-offer-bottom"><div><strong>{offer.price} <small>ج.م</small></strong><span><Icon name="clock" size={14} /> {offer.time}</span></div><button>اطلب</button></div>
-      ) : (
-        <>
-          <div className="offer-details"><div><small>السعر شامل التوصيل</small><strong>{offer.price} <span>ج.م</span></strong></div><div className="delivery"><Icon name="clock" size={18} /><div><small>ميعاد التوصيل</small><b>{offer.time}</b></div></div></div>
-          <div className="offer-actions"><button className="order-now">اطلب دلوقتي <Icon name="arrow-left" size={19} /></button><button className="chat-button" aria-label="محادثة"><Icon name="chat" size={21} /></button></div>
-        </>
-      )}
     </article>
   );
 }
 
-function Offers({ onClose }: { onClose: () => void }) {
-  const [sort, setSort] = useState("الأنسب");
-  const offers: Offer[] = [
-    { seller: "المدينة لقطع الغيار", area: "مدينة نصر", distance: "١٫٢ كم", price: "٤٥٠", time: "خلال ساعتين", best: true },
-    { seller: "أوتو بارتس", area: "مصر الجديدة", distance: "٣٫٥ كم", price: "٤٢٠", time: "بكرة قبل ٢ م" },
-    { seller: "الصفوة موتورز", area: "العباسية", distance: "٤٫١ كم", price: "٥١٠", time: "خلال ٤٥ دقيقة" },
-  ];
-
+function FilterSheet({ onClose }: { onClose: () => void }) {
+  const [distance, setDistance] = useState(10);
+  const [rating, setRating] = useState("٤+");
+  const [open, setOpen] = useState(true);
+  const [verified, setVerified] = useState(true);
+  const [brand, setBrand] = useState("كل الماركات");
   return (
-    <section className="screen offers-screen">
-      <header className="offers-header"><button className="icon-button" onClick={onClose}><Icon name="close" size={21} /></button><div><span>طلب #٢٤٨١</span><h1>٣ عروض لفلتر هواء</h1></div></header>
-      <div className="offers-content">
-        <div className="sort-row"><Icon name="sort" size={18} />{["الأنسب", "الأرخص", "الأسرع"].map((item) => <button className={sort === item ? "active" : ""} onClick={() => setSort(item)} key={item}>{item}</button>)}</div>
-        <div className="offers-list">
-          <OfferCard offer={offers[0]} />
-          <OfferCard offer={offers[1]} compact />
-          <OfferCard offer={offers[2]} compact />
+    <div className="sheet-overlay" onClick={onClose}>
+      <div className="filter-sheet" onClick={(event) => event.stopPropagation()}>
+        <span className="sheet-handle" />
+        <div className="sheet-title"><div><span>فلترة النتائج</span><h2>تدوّر على إيه بالظبط؟</h2></div><button onClick={onClose}><Icon name="close" size={21} /></button></div>
+        <div className="filter-group"><label>ماركة العربية</label><div className="brand-pills">{["كل الماركات", "نيسان", "كيا", "هيونداي"].map((item) => <button className={brand === item ? "active" : ""} onClick={() => setBrand(item)} key={item}>{item}</button>)}</div></div>
+        <div className="filter-group">
+          <div className="filter-label"><label>المسافة</label><span>لحد {distance} كم</span></div>
+          <input className="range" type="range" min="1" max="25" value={distance} onChange={(event) => setDistance(Number(event.target.value))} style={{ "--range": `${((distance - 1) / 24) * 100}%` } as React.CSSProperties} />
+          <div className="range-labels"><span>١ كم</span><span>٢٥ كم</span></div>
         </div>
-        <div className="offers-note"><Icon name="shield" size={17} /> كل التجار الظاهرين موثّقين من صلحهالي</div>
+        <div className="filter-group"><label>أقل تقييم</label><div className="rating-pills">{["أي تقييم", "٣+", "٤+", "٤٫٥+"].map((item) => <button className={rating === item ? "active" : ""} onClick={() => setRating(item)} key={item}><Icon name="star" size={14} /> {item}</button>)}</div></div>
+        <div className="toggle-row"><div><strong>مفتوح دلوقتي</strong><span>اعرض الورش المتاحة حالياً بس</span></div><Toggle checked={open} onChange={() => setOpen(!open)} /></div>
+        <div className="toggle-row"><div><strong>ورش موثّقة بس</strong><span>تم مراجعتها بواسطة صلحهالي</span></div><Toggle checked={verified} onChange={() => setVerified(!verified)} /></div>
+        <button className="sheet-cta" onClick={onClose}>دوّر على ٢٠ ورشة <Icon name="arrow-left" size={20} /></button>
       </div>
+    </div>
+  );
+}
+
+function Workshops({ onProfile }: { onProfile: () => void }) {
+  const [problem, setProblem] = useState("ميكانيكا");
+  const [view, setView] = useState<"list" | "map">("list");
+  const [filter, setFilter] = useState(false);
+  return (
+    <section className="screen workshops-screen">
+      <header className="workshops-header">
+        <div className="title-row"><div><span>حواليك دلوقتي</span><h1>ورش قريبة</h1></div><button className="filter-button" onClick={() => setFilter(true)}><Icon name="filter" size={20} /><i>٢</i></button></div>
+        <div className="problem-scroll">{problemTypes.map(([label, icon]) => <button className={problem === label ? "active" : ""} onClick={() => setProblem(label)} key={label}><Icon name={icon} size={18} />{label}</button>)}</div>
+        <div className="quick-filters"><button className="active"><span /> مفتوح دلوقتي</button><button className="active"><Icon name="shield" size={14} /> موثّق</button></div>
+      </header>
+      <div className="finder-content">
+        {view === "map" ? <MapVisual expanded /> : <MapVisual />}
+        <div className="results-head"><div><h2>{view === "list" ? "أقرب الورش ليك" : "الورش على الخريطة"}</h2><span>٢٠ ورشة متاحة</span></div><div className="view-toggle"><button className={view === "list" ? "active" : ""} onClick={() => setView("list")}><Icon name="list" size={18} /></button><button className={view === "map" ? "active" : ""} onClick={() => setView("map")}><Icon name="map" size={18} /></button></div></div>
+        <div className="workshop-list">{workshops.slice(0, view === "map" ? 1 : 3).map((workshop) => <WorkshopCard workshop={workshop} onOpen={onProfile} key={workshop.name} />)}</div>
+      </div>
+      {filter && <FilterSheet onClose={() => setFilter(false)} />}
+    </section>
+  );
+}
+
+function Profile({ onBack, onBook }: { onBack: () => void; onBook: () => void }) {
+  return (
+    <section className="screen profile-screen">
+      <div className="profile-scroll">
+        <header className="profile-hero">
+          <div className="profile-nav"><button onClick={onBack}><Icon name="back" size={21} /></button><span>تفاصيل الورشة</span><button><Icon name="message" size={20} /></button></div>
+          <div className="hero-pattern" />
+          <div className="profile-logo"><Icon name="garage" size={38} /></div>
+          <span className="open-badge"><i /> مفتوح دلوقتي</span>
+          <h1>مركز أوتو كير</h1>
+          <p><Icon name="location" size={15} /> مدينة نصر، شارع الطيران · ١٫٢ كم</p>
+          <div className="hero-badges"><span><Icon name="shield" size={14} /> موثّق</span><span><Icon name="image" size={14} /> صور شغل</span></div>
+        </header>
+        <div className="profile-content">
+          <div className="stats">
+            <div><Icon name="star" size={19} /><strong>٤٫٨</strong><span>تقييم</span></div>
+            <div><Icon name="tools" size={19} /><strong>١٢</strong><span>سنة خبرة</span></div>
+            <div><Icon name="clock" size={19} /><strong>٥ د</strong><span>متوسط الرد</span></div>
+          </div>
+          <section className="profile-section"><div className="profile-section-title"><h2>عن الورشة</h2></div><p className="about">مركز متخصص في صيانة وإصلاح السيارات الياباني والكوري، بفنيين معتمدين وقطع غيار مضمونة.</p></section>
+          <section className="profile-section"><div className="profile-section-title"><h2>الخدمات</h2><span>٨ خدمات</span></div><div className="service-pills">{["ميكانيكا", "كهرباء", "تكييف", "فرامل", "كشف كمبيوتر", "تغيير زيوت"].map((item) => <span key={item}>{item}</span>)}</div></section>
+          <section className="profile-section">
+            <div className="profile-section-title"><h2>آراء العملاء</h2><button>كل التقييمات <Icon name="chevron-left" size={15} /></button></div>
+            <article className="review"><div className="review-head"><span className="review-avatar">م</span><div><strong>محمد أحمد</strong><span>من أسبوع</span></div><b><Icon name="star" size={13} /> ٥٫٠</b></div><p>ناس محترمة وشغل نضيف جداً، خلصوا العربية في نفس اليوم والسعر كان واضح من الأول.</p></article>
+            <article className="review"><div className="review-head"><span className="review-avatar">ع</span><div><strong>عمر خالد</strong><span>من ٣ أسابيع</span></div><b><Icon name="star" size={13} /> ٤٫٥</b></div><p>خدمة كويسة والمهندس شرحلي المشكلة بالتفصيل.</p></article>
+          </section>
+          <div className="data-update"><div><Icon name="info" size={18} /><span>آخر تحديث للبيانات: من ١٠ دقائق</span></div><button>بلّغ عن بيانات غلط</button></div>
+        </div>
+      </div>
+      <footer className="profile-actions"><button className="book" onClick={onBook}>احجز <Icon name="calendar" size={19} /></button><button className="profile-call"><Icon name="phone" size={19} /> اتصل</button></footer>
+    </section>
+  );
+}
+
+function Booking({ onBack }: { onBack: () => void }) {
+  const [service, setService] = useState("كشف وصيانة");
+  const [date, setDate] = useState("السبت ١٨");
+  const [time, setTime] = useState("١:٠٠ م");
+  const [confirmed, setConfirmed] = useState(false);
+  if (confirmed) {
+    return <section className="screen booking-success"><span><Icon name="check" size={44} /></span><small>تم الحجز بنجاح</small><h1>ميعادك اتأكد</h1><p>مركز أوتو كير مستنيك السبت ١٨ مايو الساعة ١:٠٠ م.</p><div className="booking-ticket"><Icon name="calendar" size={25} /><div><strong>السبت، ١٨ مايو</strong><span>١:٠٠ م · كشف وصيانة</span></div></div><button onClick={onBack}>ارجع للورشة</button></section>;
+  }
+  return (
+    <section className="screen booking-screen">
+      <header className="booking-header"><button onClick={onBack}><Icon name="back" size={21} /></button><div><span>مركز أوتو كير</span><h1>احجز ميعاد</h1></div></header>
+      <div className="booking-content">
+        <div className="booking-step"><div className="step-title"><span>١</span><div><h2>اختار الخدمة</h2><p>إيه اللي محتاج تعمله؟</p></div></div><div className="booking-options">{["كشف وصيانة", "تغيير زيت", "فرامل", "تكييف"].map((item) => <button className={service === item ? "active" : ""} onClick={() => setService(item)} key={item}>{item}{service === item && <Icon name="check" size={14} />}</button>)}</div></div>
+        <div className="booking-step"><div className="step-title"><span>٢</span><div><h2>اختار اليوم</h2><p>المواعيد المتاحة</p></div></div><div className="date-options">{[["الخميس", "١٦"], ["السبت", "١٨"], ["الأحد", "١٩"], ["الإثنين", "٢٠"]].map(([day, number]) => { const value = `${day} ${number}`; return <button className={date === value ? "active" : ""} onClick={() => setDate(value)} key={value}><span>{day}</span><strong>{number}</strong><small>مايو</small></button>; })}</div></div>
+        <div className="booking-step"><div className="step-title"><span>٣</span><div><h2>اختار الوقت</h2></div></div><div className="time-options">{["١٠:٠٠ ص", "١١:٣٠ ص", "١:٠٠ م", "٣:٣٠ م"].map((item) => <button className={time === item ? "active" : ""} onClick={() => setTime(item)} key={item}>{item}</button>)}</div></div>
+        <label className="notes"><span>ملاحظات <small>اختياري</small></span><textarea placeholder="احكيلنا المشكلة باختصار..." /></label>
+      </div>
+      <footer className="booking-footer"><div><span>ميعادك</span><strong>{date} · {time}</strong></div><button onClick={() => setConfirmed(true)}>تأكيد الحجز <Icon name="arrow-left" size={19} /></button></footer>
     </section>
   );
 }
 
 export default function App() {
-  const [screen, setScreen] = useState(1);
-  const reset = () => setScreen(1);
-  return (
-    <main className="canvas" dir="rtl">
-      <div className="phone">
-        {screen === 1 && <StepOne onNext={() => setScreen(2)} onClose={reset} />}
-        {screen === 2 && <StepTwo onNext={() => setScreen(3)} onClose={reset} />}
-        {screen === 3 && <StepThree onNext={() => setScreen(4)} onClose={reset} />}
-        {screen === 4 && <Success onOffers={() => setScreen(5)} />}
-        {screen === 5 && <Offers onClose={reset} />}
-      </div>
-    </main>
-  );
+  const [screen, setScreen] = useState<"workshops" | "profile" | "booking">("workshops");
+  return <main className="canvas" dir="rtl"><div className="phone">{screen === "workshops" && <Workshops onProfile={() => setScreen("profile")} />}{screen === "profile" && <Profile onBack={() => setScreen("workshops")} onBook={() => setScreen("booking")} />}{screen === "booking" && <Booking onBack={() => setScreen("profile")} />}</div></main>;
 }
