@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Helps drivers in Egypt find car services, compare workshops and offers, and request roadside assistance through a simple Arabic RTL experience.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
